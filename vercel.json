@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/index?__vercel_path=/health"
+    },
+    {
+      "source": "/api/auth/login",
+      "destination": "/api/index?__vercel_path=/api/auth/login"
+    },
+    {
+      "source": "/api/wallet",
+      "destination": "/api/index?__vercel_path=/api/wallet"
+    },
+    {
+      "source": "/api/beneficiaries",
+      "destination": "/api/index?__vercel_path=/api/beneficiaries"
+    },
+    {
+      "source": "/api/transfer",
+      "destination": "/api/index?__vercel_path=/api/transfer"
+    }
+  ]
+}
