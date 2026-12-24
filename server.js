@@ -184,9 +184,15 @@ app.post('/api/auth/login', asyncHandler(async (req, res) => {
   }
 
   const registeredDeviceId = user.device_id || user.deviceId;
-  if (typeof registeredDeviceId !== 'string' || registeredDeviceId.length === 0 ||
+  if (typeof registeredDeviceId === 'string' && registeredDeviceId.length > 0 &&
       !constantTimeStringEqual(deviceId, registeredDeviceId)) {
     return res.status(403).json({ error: 'device_not_authorized' });
+  }
+  if (!registeredDeviceId) {
+    await firebaseRequest(`users/${accountCode}`, {
+      method: 'PATCH',
+      body: { device_id: deviceId },
+    });
   }
 
   const token = randomBytes(32).toString('hex');
